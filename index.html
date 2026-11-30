@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lingo — Sustainable Kidswear</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 2rem; background: #f7f5f0; color: #24332b; }
+    main { max-width: 900px; margin: auto; }
+    h1 { color: #42634f; }
+    select { padding: .7rem; border-radius: 8px; margin: 1rem 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1rem; }
+    article { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 2px 8px #0001; }
+    .price { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Lingo Kidswear</h1>
+    <p>Simple, sustainable clothes for little ones.</p>
+    <label for="age-filter">Filter by age category:</label>
+    <select id="age-filter">
+      <option value="all">All ages</option>
+      <option value="baby">Newborn</option>
+      <option value="1-3">1–3 years</option>
+      <option value="4-8">4–8 years</option>
+    </select>
+    <section class="grid" id="catalog" aria-live="polite"></section>
+  </main>
+  <script type="module">
+    import { products } from "./src/products.js";
+    import { filterProductsByAge, emptyCatalogMessage } from "./src/catalog.js";
+    const filter = document.querySelector("#age-filter");
+    const catalog = document.querySelector("#catalog");
+    function render() {
+      const filtered = filterProductsByAge(products, filter.value);
+      catalog.innerHTML = "";
+      if (!filtered.length) {
+        catalog.textContent = emptyCatalogMessage(filtered);
+        return;
+      }
+      filtered.forEach((product) => {
+        const card = document.createElement("article");
+        card.innerHTML = `<h2>${product.name}</h2><p>Age: ${product.ageCategory}</p><p class="price">$${product.price.toFixed(2)}</p>`;
+        catalog.append(card);
+      });
+    }
+    filter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

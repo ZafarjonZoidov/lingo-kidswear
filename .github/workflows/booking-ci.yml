@@ -1,0 +1,20 @@
+name: Booking CI
+on:
+  push:
+    branches: [main, feature/football-booking-cicd-demo]
+  pull_request:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+  release-model:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Tests passed: release package stage is permitted (simulation)"

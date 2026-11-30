@@ -20,3 +20,10 @@ If no products match, the catalog displays **Hozircha mahsulotlar mavjud emas**.
 
 ## Run tests
 Node.js 18+: `node --test`
+
+## Test results
+
+The age filter is covered by tests for all three age groups, the all-products option, an unknown category (rejected with no matches), and the empty-catalog message. The tests were run locally with Node.js 22.16.0: **6 tests passed**.
+
+- Feature branch: `feature/age-category-filter`
+- Pull Request: https://github.com/ZafarjonZoidov/lingo-kidswear/pull/1 (merged)

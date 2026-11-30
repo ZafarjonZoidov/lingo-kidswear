@@ -19,6 +19,10 @@ test("all returns every product", () => {
   assert.equal(filterProductsByAge(products, "all").length, products.length);
 });
 
+test("rejects unknown age category", () => {
+  assert.equal(filterProductsByAge(products, "unknown").length, 0);
+});
+
 test("shows empty catalog message", () => {
   assert.equal(emptyCatalogMessage([]), "Hozircha mahsulotlar mavjud emas");
 });

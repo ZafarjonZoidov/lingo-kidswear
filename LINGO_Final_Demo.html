@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINGO — Sustainable Kidswear | Interaktiv Demo (DIK1305)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{font-family:'DM Sans',Arial,sans-serif;color:#24352c;background:#f8f7f2;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}button,input,textarea,select{font:inherit}button{cursor:pointer}.lingo-app{min-height:100vh;background:#f8f7f2;color:#24352c}.lingo-topline{height:34px;padding:0 5.4%;display:flex;justify-content:space-between;align-items:center;background:#283e32;color:#f4f1e8;font-size:10px;letter-spacing:.09em;text-transform:uppercase}.lingo-header{height:82px;background:#fbfaf6;border-bottom:1px solid #e5e2d8;position:sticky;top:0;z-index:30}.lingo-header-inner{height:100%;max-width:1440px;margin:auto;padding:0 5.4%;display:flex;align-items:center;justify-content:space-between}.lingo-logo{border:0;background:none;color:#263c30;font:600 34px/1 'Playfair Display',Georgia,serif;letter-spacing:-.07em;padding:0}.lingo-logo span{font:10px 'DM Sans';vertical-align:top;margin-left:3px;letter-spacing:0}.lingo-nav{display:flex;gap:38px}.lingo-nav button,.footer-links button{background:none;border:0;color:#566358;font-size:12px;letter-spacing:.04em;padding:12px 0}.lingo-nav button.active,.lingo-nav button:hover{color:#203d2c}.lingo-tools{display:flex;align-items:center;gap:22px}.language-select select{border:0;background:transparent;color:#34483b;font-size:11px;font-weight:700;outline-offset:4px}.bag-button{border:0;background:none;display:flex;align-items:center;gap:9px;color:#263c30;font-size:11px;letter-spacing:.04em}.bag-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}.bag-button b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#dce4d8;font-size:10px}.mobile-menu{display:none;border:0;background:none;font-size:21px;color:#273d30}
+.lingo-home,.shop-page,.detail-page,.checkout-page,.text-page{max-width:1440px;margin:auto;padding:0 5.4%}.hero-editorial{display:grid;grid-template-columns:.84fr 1.16fr;min-height:590px;padding:54px 0 62px;gap:6.5%;align-items:center}.hero-copy{padding:38px 0 30px}.kicker,.section-index{font-size:9px;font-weight:700;letter-spacing:.16em;color:#7b846f}.hero-copy h1,.shop-heading h1,.detail-copy h1,.checkout-title h1,.success-page h1,.text-page h1{font:500 clamp(44px,5vw,72px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:25px 0 22px;color:#253b2e}.hero-copy h1 em,.home-intro h2 em,.section-head h2 em,.shop-heading h1 em,.text-page h1 em{font-weight:500;color:#8a9a7e}.hero-copy>p{font-size:14px;line-height:1.9;color:#657065;max-width:400px;margin:0 0 30px}.button-dark,.button-outline{display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:15px 21px;border:1px solid #2d4636;background:#2e4938;color:#fff;font-size:11px;letter-spacing:.07em;text-transform:uppercase;transition:.2s}.button-dark:hover{background:#1f3428;transform:translateY(-1px)}.button-dark:disabled{opacity:.4;cursor:not-allowed}.button-dark span{font-size:16px}.button-outline{background:transparent;color:#2e4938}.hero-footnote{margin-top:68px;font-size:9px;letter-spacing:.13em;color:#899083}.hero-visual{height:480px;position:relative;background:#e3e1d5;overflow:hidden;display:flex;align-items:center;justify-content:center}.hero-visual img,.hero-visual svg{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;filter:saturate(.76)}.image-caption{position:absolute;bottom:0;left:0;right:0;padding:14px 17px;background:#263b30e8;color:#eeeade;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.12em}.hero-stamp{position:absolute;right:24px;top:24px;width:94px;height:94px;display:grid;place-content:center;text-align:center;border-radius:50%;background:#f3efe3;color:#344c39;font:14px/1.08 'Playfair Display';transform:rotate(9deg);z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.08)}.hero-stamp i{font-size:18px}
+.home-intro{display:grid;grid-template-columns:1fr 1fr;padding:66px 0;border-top:1px solid #deded2;border-bottom:1px solid #deded2;gap:10%}.home-intro h2,.section-head h2{font:500 42px/1.1 'Playfair Display';margin:15px 0 0;letter-spacing:-.03em}.home-intro>p{max-width:475px;font-size:13px;line-height:1.95;color:#687468;margin:16px 0}.category-strip{padding:76px 0 82px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}.text-link,.back-link{border:0;background:none;color:#3d5743;font-size:11px;letter-spacing:.04em;padding:10px 0}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.category-grid button{position:relative;border:0;padding:0;background:#e5e4d9;text-align:left;overflow:hidden;color:#263c30}.category-grid .cat-art{width:100%;height:285px;display:block;transition:transform .45s}.category-grid button:hover .cat-art{transform:scale(1.035)}.category-grid span,.category-grid b{display:block;margin:13px 16px}.category-grid span{font-size:8px;letter-spacing:.16em;color:#7a816e}.category-grid b{font:500 24px 'Playfair Display';margin-top:0;margin-bottom:18px}.promise-band{padding:24px 0;border-top:1px solid #dcded3;border-bottom:1px solid #dcded3;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.14em;color:#6d796c}
+.shop-page{padding-top:70px;padding-bottom:90px}.shop-heading{display:flex;justify-content:space-between;align-items:end;padding-bottom:42px;border-bottom:1px solid #deded2}.shop-heading h1{font-size:58px;margin:18px 0 11px}.shop-heading p{font-size:13px;color:#6c766a;margin:0}.shop-count{text-align:right;font:24px 'Playfair Display';color:#819078}.shop-count span{font:8px 'DM Sans';letter-spacing:.14em;color:#879080}.shop-controls{display:flex;justify-content:space-between;align-items:center;padding:24px 0}.filter-tabs{display:flex;gap:7px;flex-wrap:wrap}.filter-tabs button{border:1px solid #dadfd4;background:transparent;padding:10px 16px;border-radius:30px;font-size:10px;color:#566456}.filter-tabs button.selected{background:#314a38;color:#fff;border-color:#314a38}.search-field{width:230px;border-bottom:1px solid #bdc5b8;display:flex;align-items:center;gap:8px;padding:7px 0}.search-field svg{width:16px;stroke:#687568;fill:none;stroke-width:1.5}.search-field input{border:0;background:none;outline:0;width:100%;font-size:11px;color:#2c4031}.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 19px}.product-image{position:relative;display:block;width:100%;height:365px;padding:0;border:0;background:#e9e6dc;overflow:hidden}.product-image .prod-art{width:100%;height:100%;display:block;transition:transform .45s}.product-image:hover .prod-art{transform:scale(1.04)}.product-badge{position:absolute;top:15px;left:15px;background:#f6f3e9;color:#364c39;padding:7px 10px;font-size:8px;letter-spacing:.12em;text-transform:uppercase}.quick-view{position:absolute;right:13px;bottom:13px;background:#f9f7ee;color:#334a38;padding:9px 12px;font-size:9px;letter-spacing:.08em;opacity:0;transform:translateY(5px);transition:.2s}.product-image:hover .quick-view,.product-image:focus-visible .quick-view{opacity:1;transform:none}.product-meta{display:flex;justify-content:space-between;gap:10px;padding:13px 2px}.product-category{font-size:8px;letter-spacing:.12em;color:#8a907f}.product-meta h3{font:500 20px 'Playfair Display';margin:6px 0;color:#2d4133}.product-meta p{font-size:10px;color:#879084;margin:0}.product-meta>b{font-size:12px;color:#334a38;white-space:nowrap;padding-top:18px}.empty-state{text-align:center;padding:80px 20px;color:#6a756a}.empty-state>span{font:42px 'Playfair Display';color:#8c9b80}.empty-state h3{font:24px 'Playfair Display';font-weight:500}
+.detail-page{padding-top:30px;padding-bottom:90px}.back-link{margin-bottom:22px}.detail-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:start}.detail-image{height:620px;background:#e6e5da;overflow:hidden}.detail-image .prod-art{width:100%;height:100%;display:block}.detail-copy{padding:36px 0}.detail-copy h1{font-size:51px;margin:17px 0 7px}.detail-subtitle{font-size:13px;color:#788175}.detail-price{font-size:16px;font-weight:600;margin:25px 0}.detail-description{font-size:12px;line-height:1.8;color:#6b776b;padding-bottom:23px;border-bottom:1px solid #e0e1d7}.detail-line,.size-heading{display:flex;justify-content:space-between;font-size:10px;padding:17px 0}.detail-line span,.size-heading span:first-child{color:#858d7e;letter-spacing:.1em}.detail-line b{font-weight:500}.size-heading span:last-child{color:#778b71}.size-options{display:flex;gap:8px;margin:8px 0 18px;flex-wrap:wrap}.size-options button{min-width:86px;border:1px solid #d4dacf;background:transparent;padding:12px 10px;color:#3d4e40;font-size:11px;transition:.15s}.size-options button.chosen{background:#304b38;color:white;border-color:#304b38}.size-options button.out{border-style:dashed;color:#998b7c;background:#f4f1ea}.size-options button.out.chosen{background:#7d4435;border-color:#7d4435;color:#fff}.size-options small{display:block;font-size:8px;color:inherit;opacity:.85;margin-top:4px}.wide{width:100%}.inline-error,.inline-success{padding:12px 14px;font-size:11px;margin:12px 0;line-height:1.6}.inline-error{background:#f5e9e2;color:#8b4839;border-left:3px solid #b9674c}.inline-success{background:#e7eee3;color:#34553a;border-left:3px solid #6d8c63}.detail-note{font-size:9px;color:#879083;margin:14px 0}.detail-accordion{margin-top:30px;border-top:1px solid #dfe1d7}.detail-accordion details{border-bottom:1px solid #dfe1d7;padding:16px 0;font-size:11px}.detail-accordion summary{cursor:pointer;color:#354b38}.detail-accordion p{color:#758075;line-height:1.7}
+.checkout-page{padding-top:65px;padding-bottom:100px}.checkout-title h1{font-size:53px;margin:17px 0 9px}.checkout-title p{font-size:12px;color:#758074}.checkout-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:6%;margin-top:34px}.bag-row{display:flex;gap:18px;padding:17px 0;border-bottom:1px solid #dcdfd4;position:relative}.bag-row .bag-thumb{width:118px;height:140px;background:#e7e5dc;flex-shrink:0;overflow:hidden}.bag-item-info{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#6f7b6d;padding:7px 0}.bag-item-info b{font:500 20px 'Playfair Display';color:#2e4434}.qty-controls{display:flex;align-items:center;gap:13px;margin-top:5px}.qty-controls button{width:25px;height:25px;border:1px solid #d4dacd;background:none;color:#364c3a}.qty-controls b{font:12px 'DM Sans'}.remove-item{margin-left:auto;align-self:flex-start;border:0;background:none;color:#8b8d7f;font-size:9px;text-decoration:underline}.order-summary{background:#eeeee5;padding:26px;height:max-content}.order-summary>div{display:flex;justify-content:space-between;padding:16px 0;font-size:11px;color:#70796e}.order-summary>div b{color:#314633;font-size:11px}.order-summary hr{border:0;border-top:1px solid #d7dbd0}.order-summary .total-row{font-size:14px;color:#344937}.order-summary .total-row b{font-size:15px}.order-summary>p{font-size:9px;color:#81887c;line-height:1.6}.order-summary .button-dark{margin-top:12px}.checkout-form{margin-top:45px;padding-top:36px;border-top:1px solid #dce0d5;max-width:780px}.checkout-form h2{font:500 31px 'Playfair Display';margin:13px 0 25px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.form-grid label{font-size:10px;color:#556456;display:flex;flex-direction:column;gap:8px}.form-grid input,.form-grid textarea,.form-grid select{border:1px solid #d7ddd2;background:#fbfaf6;padding:13px 12px;outline-color:#829379;font-size:11px;color:#273d2e}.form-grid textarea{min-height:90px;resize:vertical}.full-field{grid-column:1/-1}.checkout-form>.button-dark{margin-top:22px}.success-page{max-width:680px;margin:90px auto 130px;padding:0 25px;text-align:center}.success-mark{width:60px;height:60px;border-radius:50%;background:#e4ebdf;color:#456344;display:grid;place-items:center;margin:0 auto 28px;font-size:24px}.success-page h1{font-size:54px;margin:18px 0}.success-page>p{font-size:13px;line-height:1.9;color:#758074;max-width:530px;margin:0 auto 25px}.success-ref{font-size:9px;letter-spacing:.15em;color:#7e8b78;margin:28px}.text-page{padding-top:100px;padding-bottom:130px;min-height:550px;max-width:900px}.text-page h1{font-size:58px}.text-page>p{max-width:670px;line-height:2;color:#68766b;font-size:14px}.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px;border-top:1px solid #dce0d5;padding-top:25px}.values-grid b{font-size:9px;letter-spacing:.12em;color:#71806d}.values-grid p{font-size:11px;line-height:1.8;color:#798378}
+.lingo-footer{background:#293f32;color:#e9e8db;padding:50px 5.4% 20px}.footer-top{max-width:1440px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;padding-bottom:42px}.lingo-footer .lingo-logo{color:#f0ede1}.footer-top p{font-size:10px;color:#c2c9ba;margin-top:13px}.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.footer-links button{color:#d2d8ca;padding:3px 0}.footer-note{font-size:8px;letter-spacing:.14em;line-height:2;color:#c5cdbf;text-align:right}.footer-bottom{max-width:1440px;margin:auto;border-top:1px solid #536455;padding-top:15px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:.12em;color:#c1caba}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+.demo-bar{background:#f0eee5;border-bottom:1px solid #dcd9cc;padding:8px 5.4%;font-size:11px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:#344937}
+.demo-bar button{border:1px solid #2e4938;background:#fff;color:#2e4938;padding:4px 10px;font-size:10px;letter-spacing:.05em}
+.demo-bar button:hover{background:#2e4938;color:#fff}
+@media(max-width:900px){.lingo-nav{gap:18px}.hero-editorial{min-height:0;grid-template-columns:.9fr 1.1fr;gap:4%}.hero-visual{height:420px}.hero-copy h1{font-size:52px}.product-image{height:300px}.detail-image{height:500px}.detail-layout{gap:5%}.detail-copy h1{font-size:42px}}
+@media(max-width:650px){.lingo-topline{padding:0 16px;font-size:8px}.lingo-topline span:last-child{display:none}.lingo-header{height:68px}.lingo-header-inner{padding:0 18px}.lingo-logo{font-size:29px}.lingo-tools{gap:12px}.bag-button span{font-size:0}.bag-button b{font-size:10px}.mobile-menu{display:block}.lingo-nav{display:none;position:absolute;top:68px;left:0;right:0;padding:15px 20px;background:#fbfaf6;border-bottom:1px solid #e4e3da;flex-direction:column;align-items:flex-start;gap:5px}.lingo-nav.open{display:flex}.lingo-home,.shop-page,.detail-page,.checkout-page,.text-page{padding-left:18px;padding-right:18px}.hero-editorial{display:flex;flex-direction:column;padding:36px 0 42px;gap:24px;align-items:stretch}.hero-copy{padding:10px 0}.hero-copy h1{font-size:51px;margin:18px 0}.hero-copy>p{font-size:13px}.hero-footnote{margin-top:35px}.hero-visual{height:390px}.home-intro{display:block;padding:42px 0}.home-intro h2,.section-head h2{font-size:34px}.category-strip{padding:48px 0}.section-head{align-items:flex-start;gap:10px;flex-direction:column}.category-grid{grid-template-columns:1fr;gap:20px}.category-grid .cat-art{height:270px}.promise-band{gap:10px;flex-direction:column}.shop-page{padding-top:40px}.shop-heading{align-items:flex-start}.shop-heading h1{font-size:43px}.shop-count{font-size:20px}.shop-controls{display:block}.filter-tabs{margin-bottom:16px}.filter-tabs button{padding:9px 12px;font-size:9px}.search-field{width:100%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 11px}.product-image{height:230px}.product-meta{display:block}.product-meta h3{font-size:16px}.product-meta>b{display:block;padding-top:10px}.detail-layout{display:block}.detail-image{height:390px}.detail-copy{padding:25px 0}.detail-copy h1{font-size:42px}.checkout-page{padding-top:42px}.checkout-title h1{font-size:43px}.checkout-layout{display:flex;flex-direction:column;gap:25px}.bag-row .bag-thumb{width:90px;height:112px}.bag-item-info b{font-size:17px}.form-grid{grid-template-columns:1fr}.full-field{grid-column:auto}.success-page{margin:65px auto 90px}.success-page h1{font-size:42px}.text-page{padding-top:70px}.text-page h1{font-size:45px}.values-grid{grid-template-columns:1fr;gap:14px}.footer-top{grid-template-columns:1fr 1fr;gap:20px}.footer-note{grid-column:1/-1;text-align:left}.footer-bottom{gap:10px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="lingo-app">
+  <div class="lingo-topline">
+    <span>THOUGHTFULLY MADE FOR LITTLE EXPLORERS.</span>
+    <span>YETKAZIB BERISH SHARTLARI · ALOQA</span>
+  </div>
+
+  <div class="demo-bar">
+    <span><strong>DIK1305 / 03-TOPSHIRIQ INTERAKTIV DEMO:</strong> Katalog → O‘lcham/Zaxira tekshiruvi → Savat → Qabul va Rad etish sinovi</span>
+    <div>
+      <button onclick="quickDemoAccept()">Tezkor Qabul sinovi</button>
+      <button onclick="quickDemoReject()">Tezkor Rad sinovi</button>
+    </div>
+  </div>
+
+  <header class="lingo-header">
+    <div class="lingo-header-inner">
+      <button class="lingo-logo" onclick="navigate('home')">lingo<span>®</span></button>
+      <nav class="lingo-nav" id="mainNav">
+        <button id="nav-home" class="active" onclick="navigate('home')">Bosh sahifa</button>
+        <button id="nav-shop" onclick="navigate('shop')">Katalog</button>
+        <button id="nav-about" onclick="navigate('about')">Biz haqimizda</button>
+        <button id="nav-privacy" onclick="navigate('privacy')">Maxfiylik</button>
+      </nav>
+      <div class="lingo-tools">
+        <div class="language-select">
+          <select aria-label="Tilni tanlash">
+            <option value="uz">UZ</option>
+            <option value="ru">RU</option>
+            <option value="en">EN</option>
+          </select>
+        </div>
+        <button class="bag-button" onclick="navigate('checkout')">
+          <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span>Savat</span>
+          <b id="bagCount">1</b>
+        </button>
+        <button class="mobile-menu" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <main id="page-home" class="lingo-home">
+    <section class="hero-editorial">
+      <div class="hero-copy">
+        <div class="kicker">SMALL MOMENTS. THOUGHTFUL MATERIALS.</div>
+        <h1>Bolalik — <em>erkin</em> bo‘lsin.</h1>
+        <p>Har bir kun uchun yumshoq matolar, qulay bichimlar va uzoq kiyiladigan sevimli buyumlar.</p>
+        <button class="button-dark" onclick="navigate('shop')">KOLLEKSIYANI KO‘RISH <span>↗</span></button>
+        <div class="hero-footnote">01 / YANGI MAVSUM · Tabiiy taxlov, har kuni</div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stamp">made<br>to be<br><i>loved</i></div>
+        <svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dfe2d6"/>
+              <stop offset="100%" stop-color="#c6cfbe"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="480" fill="url(#bgHero)"/>
+          <circle cx="440" cy="140" r="140" fill="#eef0e6" opacity="0.55"/>
+          <path d="M190 155 C215 125, 385 125, 410 155 L455 245 L405 270 L375 215 L375 415 L225 415 L225 215 L195 270 L145 245 Z" fill="#2b4235"/>
+          <path d="M262 136 L300 198 L338 136" fill="none" stroke="#e9e6d8" stroke-width="6"/>
+          <circle cx="300" cy="235" r="5" fill="#d9d6c5"/>
+          <circle cx="300" cy="275" r="5" fill="#d9d6c5"/>
+          <circle cx="300" cy="315" r="5" fill="#d9d6c5"/>
+          <text x="300" y="450" text-anchor="middle" fill="#415748" font-family="DM Sans, sans-serif" font-size="12" letter-spacing="3">ORGANIK PAXTA VA ZIG‘IR KOLLEKSIYASI</text>
+        </svg>
+        <div class="image-caption">
+          <span>THE EVERYDAY EDIT</span>
+          <span>01 — 06</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-intro">
+      <div>
+        <div class="section-index">01 / LINGO FALSAFASI</div>
+        <h2>Kamroq, lekin <em>yaxshiroq.</em></h2>
+      </div>
+      <p>Bolalar dunyoni tinimsiz kashf etadi. Kiyimlari esa ularga xalaqit bermasligi kerak. Shuning uchun Lingo qulaylik, puxta ishlov va mas’uliyatli tanlovga e’tibor beradi.</p>
+    </section>
+
+    <section class="category-strip">
+      <div class="section-head">
+        <div>
+          <div class="section-index">02 / KATEGORIYALAR</div>
+          <h2>Yoshiga mos <em>tanlang.</em></h2>
+        </div>
+        <button class="text-link" onclick="navigate('shop')">Barcha mahsulotlar →</button>
+      </div>
+      <div class="category-grid">
+        <button onclick="openShopWithFilter('baby')">
+          <svg class="cat-art" viewBox="0 0 400 285">
+            <rect width="400" height="285" fill="#e6e2d6"/>
+            <path d="M135 80 Q200 60 265 80 L285 130 L250 145 L240 120 L240 210 Q200 230 160 210 L160 120 L150 145 L115 130 Z" fill="#c8b8a2"/>
+            <circle cx="200" cy="145" r="22" fill="#f5f2e9" opacity="0.7"/>
+          </svg>
+          <span>01 · 0–12 OY</span>
+          <b>Yangi tug‘ilgan</b>
+        </button>
+        <button onclick="openShopWithFilter('1-3')">
+          <svg class="cat-art" viewBox="0 0 400 285">
+            <rect width="400" height="285" fill="#dce2d7"/>
+            <path d="M125 75 L275 75 L295 140 L255 152 L245 115 L245 220 L155 220 L155 115 L145 152 L105 140 Z" fill="#6f8772"/>
+            <line x1="200" y1="75" x2="200" y2="220" stroke="#e9ece4" stroke-width="3"/>
+          </svg>
+          <span>02 · LITTLE ONE</span>
+          <b>1–3 yosh</b>
+        </button>
+        <button onclick="openShopWithFilter('4-8')">
+          <svg class="cat-art" viewBox="0 0 400 285">
+            <rect width="400" height="285" fill="#e4e0d5"/>
+            <path d="M140 65 L260 65 L275 225 L215 225 L200 145 L185 225 L125 225 Z" fill="#8b9a7e"/>
+          </svg>
+          <span>03 · BIG ADVENTURES</span>
+          <b>4–8 yosh</b>
+        </button>
+      </div>
+    </section>
+
+    <div class="promise-band">
+      <span>100% ORGANIK PAXTA</span>
+      <span>GIPOALLERGEN BO‘YOQLAR</span>
+      <span>TEZKOR YETKAZIB BERISH</span>
+      <span>OSON QAYTARISH TARTIBI</span>
+    </div>
+  </main>
+
+  <!-- SHOP / CATALOG PAGE -->
+  <section id="page-shop" class="shop-page hidden">
+    <div class="shop-heading">
+      <div>
+        <div class="kicker">LINGO KATALOGI</div>
+        <h1>Barcha <em>mahsulotlar</em></h1>
+        <p>Bolalikning har bir bosqichi uchun tabiiy va qulay kiyimlar.</p>
+      </div>
+      <div class="shop-count"><span id="productCountNum">6</span><br><span>MAHSULOT</span></div>
+    </div>
+
+    <div class="shop-controls">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="selected" data-cat="all" onclick="setFilter('all', this)">Barchasi</button>
+        <button data-cat="baby" onclick="setFilter('baby', this)">0–12 oy (Yangi tug‘ilgan)</button>
+        <button data-cat="1-3" onclick="setFilter('1-3', this)">1–3 yosh</button>
+        <button data-cat="4-8" onclick="setFilter('4-8', this)">4–8 yosh</button>
+        <button data-cat="empty-test" onclick="setFilter('empty-test', this)">Bo‘sh holat (Sinov)</button>
+      </div>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="Mahsulot qidirish..." oninput="renderCatalog()">
+      </div>
+    </div>
+
+    <div id="productGrid" class="product-grid"></div>
+
+    <div id="emptyState" class="empty-state hidden">
+      <span>∅</span>
+      <h3>Hozircha mahsulotlar mavjud emas.</h3>
+      <p>Tanlangan yosh toifasi yoki qidiruv bo‘yicha mos mahsulot topilmadi.</p>
+      <button class="button-outline" style="margin-top:16px" onclick="setFilter('all', document.querySelector('#filterTabs button'))">Barcha mahsulotlarni ko‘rish</button>
+    </div>
+  </section>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <section id="page-detail" class="detail-page hidden">
+    <button class="back-link" onclick="navigate('shop')">← Katalogni ko‘rish</button>
+    <div class="detail-layout">
+      <div class="detail-image" id="detailVisual"></div>
+      <div class="detail-copy">
+        <div class="kicker" id="detailCategory">ORGANIC COTTON · 0–12 OY</div>
+        <h1 id="detailTitle">Ribbed cotton romper</h1>
+        <div class="detail-subtitle" id="detailSubtitle">95% organik paxta · 5% elastan</div>
+        <div class="detail-price" id="detailPrice">129 000 so‘m</div>
+        <p class="detail-description" id="detailDesc">Kundalik harakatlar uchun yumshoq va nafas oluvchi organik paxtadan tikilgan qulay kombinezon.</p>
+
+        <div class="detail-line">
+          <span>MATO TARKIBI</span>
+          <b>Sertifikatlangan Organik Paxta (GOTS)</b>
+        </div>
+
+        <div class="size-heading">
+          <span>O‘LCHAMNI TANLANG</span>
+          <span id="stockStatusHint">Zaxira holati tekshiriladi</span>
+        </div>
+
+        <div class="size-options" id="sizeOptions"></div>
+
+        <button class="button-dark wide" onclick="handleAddToBag()">SAVATGA QO‘SHISH <span>→</span></button>
+
+        <div id="detailFeedback"></div>
+
+        <div class="detail-note">Qoida: Faqat zaxirada mavjud (stock &gt; 0) bo‘lgan o‘lcham savatga qo‘shiladi.</div>
+
+        <div class="detail-accordion">
+          <details open>
+            <summary>Material va parvarish qilish</summary>
+            <p>30°C haroratda nozik rejimda yuving. Tabiiy mato uzoq vaqt yumshoqligini saqlaydi.</p>
+          </details>
+          <details>
+            <summary>Yetkazib berish va qaytarish</summary>
+            <p>Toshkent shahri bo‘ylab 24 soat ichida, viloyatlarga 2–3 ish kunida yetkazib beriladi.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKOUT / CART PAGE -->
+  <section id="page-checkout" class="checkout-page hidden">
+    <div class="checkout-title">
+      <div class="kicker">SAVAT VA BUYURTMA</div>
+      <h1>Buyurtmani <em>rasmiylashtirish</em></h1>
+      <p>Aloqa ma’lumotlarini kiriting — menejerimiz Telegram orqali buyurtmani tasdiqlaydi.</p>
+    </div>
+
+    <div class="checkout-layout">
+      <div>
+        <div id="bagList"></div>
+
+        <form class="checkout-form" id="checkoutForm" onsubmit="handleOrderSubmit(event)">
+          <div class="kicker">01 / ALOQA MA’LUMOTLARI</div>
+          <h2>Qabul qiluvchi ma’lumotlari</h2>
+          <div class="form-grid">
+            <label>
+              ISM VA FAMILIYA *
+              <input id="custName" type="text" placeholder="Masalan: Zafarjon Zoidov">
+            </label>
+            <label>
+              TELEFON RAQAMI *
+              <input id="custPhone" type="text" placeholder="+998 90 123 45 67">
+            </label>
+            <label>
+              YETKAZIB BERISH HUDUDI
+              <select id="custRegion">
+                <option value="Toshkent shahri">Toshkent shahri</option>
+                <option value="Samarqand">Samarqand</option>
+                <option value="Buxoro">Buxoro</option>
+                <option value="Boshqa viloyat">Boshqa viloyat</option>
+              </select>
+            </label>
+            <label>
+              DEMO TEST REJIMI (BIZNES QOIDA SINOVI)
+              <select id="orderMode">
+                <option value="normal">Oddiy rejim (Validatsiya + Qabul)</option>
+                <option value="telegram_error">Simulyatsiya: Telegram API xatosi (Rad etish)</option>
+              </select>
+            </label>
+            <label class="full-field">
+              QO‘SHIMCHA IZOH (IXTIYORIY)
+              <textarea id="custNote" placeholder="Manzil yoki yetkazib berish vaqti bo‘yicha istaklar..."></textarea>
+            </label>
+          </div>
+          <button type="submit" class="button-dark">BUYURTMANI YUBORISH <span>→</span></button>
+          <div id="checkoutFeedback"></div>
+        </form>
+      </div>
+
+      <aside class="order-summary">
+        <div class="kicker">BUYURTMA XULOSASI</div>
+        <div><span>Mahsulotlar (<span id="summaryQty">1</span> ta)</span><b id="summarySubtotal">129 000 so‘m</b></div>
+        <div><span>Yetkazib berish</span><b>Bepul (Demo)</b></div>
+        <hr>
+        <div class="total-row"><span>Jami to‘lov</span><b id="summaryTotal">129 000 so‘m</b></div>
+        <p>Biznes qoida: Ism bo‘sh bo‘lsa, telefon 9 ta raqamdan kam bo‘lsa yoki savat bo‘sh bo‘lsa buyurtma sabab ko‘rsatilgan holda rad etiladi.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ORDER SUCCESS PAGE -->
+  <section id="page-success" class="success-page hidden">
+    <div class="success-mark">✓</div>
+    <div class="kicker">BUYURTMA QABUL QILINDI · 201 CREATED</div>
+    <h1>Rahmat, <em id="successCustName">Xaridor</em>!</h1>
+    <p id="successMsg">Sizning buyurtmangiz muvaffaqiyatli qabul qilindi va Telegram bot orqali operatorga yuborildi. Tez orada siz bilan bog‘lanamiz.</p>
+    <div class="success-ref" id="successOrderRef">BUYURTMA RAQAMI: #LNG-2026-841</div>
+    <button class="button-dark" onclick="navigate('shop')">KATALOGGA QAYTISH <span>→</span></button>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="page-about" class="text-page hidden">
+    <div class="kicker">LINGO HAQIDA</div>
+    <h1>Tabiiy mato, <em>halol</em> mehnat.</h1>
+    <p>Lingo — bolalar uchun ekologik toza, yumshoq va qulay kiyimlar brendi. Har bir mahsulot bolaning nozik terisiga mos sertifikatlangan organik paxta va zig‘ir matolardan tayyorlanadi.</p>
+    <div class="values-grid">
+      <div><b>01 / XAVFSIZ MATO</b><p>Zararli kimyoviy bo‘yoqlarsiz, 100% nafas oluvchi tabiiy tolalar.</p></div>
+      <div><b>02 / QULAY BICHIM</b><p>Bolaning erkin harakatlanishi va o‘ynashi uchun maxsus ishlab chiqilgan.</p></div>
+      <div><b>03 / UZOQ XIZMAT</b><p>Ko‘p marta yuvilgandan keyin ham shaklini va yumshoqligini yo‘qotmaydi.</p></div>
+    </div>
+  </section>
+
+  <!-- PRIVACY PAGE -->
+  <section id="page-privacy" class="text-page hidden">
+    <div class="kicker">MAXFIYLIK SIYOSATI</div>
+    <h1>Ma’lumotlaringiz <em>himoyada.</em></h1>
+    <p>Buyurtma rasmiylashtirish jarayonida kiritilgan ism, telefon raqami va yetkazib berish manzili faqat buyurtmani bajarish va mijoz bilan bog‘lanish uchun ishlatiladi. Ma’lumotlar uchinchi shaxslarga berilmaydi.</p>
+  </section>
+
+  <footer class="lingo-footer">
+    <div class="footer-top">
+      <div>
+        <div class="lingo-logo">lingo<span>®</span></div>
+        <p>Barqaror va qulay bolalar kiyimlari · DIK1305 Dasturiy injiniringga kirish loyihasi</p>
+      </div>
+      <div class="footer-links">
+        <button onclick="navigate('home')">Bosh sahifa</button>
+        <button onclick="navigate('shop')">Katalog</button>
+        <button onclick="navigate('about')">Biz haqimizda</button>
+        <button onclick="navigate('privacy')">Maxfiylik siyosati</button>
+      </div>
+      <div class="footer-note">
+        TALABA: ZAFARJON ZOIDOV (SWE25_102A)<br>
+        LOYIHA KODI: LINGO · CI/CD VA YAKUNIY DEMO<br>
+        TOSHKENT, 2026
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LINGO KIDSWEAR. BARCHA HUQUQLAR HIMOYALANGAN.</span>
+      <span>DIK1305 · A14 + A15 INTERAKTIV MINI-ILOVA</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+const PRODUCTS = [
+  {
+    id: "ribbed-romper",
+    title: "Ribbed cotton romper",
+    category: "baby",
+    catLabel: "0–12 OY · YANGI TUG‘ILGAN",
+    badge: "Yangi",
+    subtitle: "95% organik paxta · 5% elastan",
+    price: 129000,
+    color: "#d9cbb8",
+    desc: "Yangi tug‘ilgan chaqaloqlar uchun yumshoq, cho‘ziluvchan va nafas oluvchi organik paxta kombinezoni.",
+    sizes: [
+      { label: "0–3 oy", stock: 4 },
+      { label: "3–6 oy", stock: 2 },
+      { label: "6–12 oy", stock: 0 }
+    ]
+  },
+  {
+    id: "cotton-sweatshirt",
+    title: "Cotton sweatshirt",
+    category: "1-3",
+    catLabel: "1–3 YOSH · KUNDALIK",
+    badge: "Ommabop",
+    subtitle: "100% organik paxta · Yumshoq ichki qatlam",
+    price: 189000,
+    color: "#768d78",
+    desc: "Salqin kunlar uchun qulay va issiq svitshot. Harakatlanishni cheklamaydi.",
+    sizes: [
+      { label: "1–2 yosh", stock: 5 },
+      { label: "2–3 yosh", stock: 3 },
+      { label: "3–4 yosh", stock: 0 }
+    ]
+  },
+  {
+    id: "linen-set",
+    title: "Linen summer set",
+    category: "4-8",
+    catLabel: "4–8 YOSH · TABIIY ZIG‘IR",
+    badge: "Ekologik",
+    subtitle: "70% zig‘ir · 30% paxta",
+    price: 219000,
+    color: "#9aa68c",
+    desc: "Issiq ob-havo uchun yengil va havoni yaxshi o‘tkazuvchi tabiiy zig‘ir to‘plami.",
+    sizes: [
+      { label: "4–5 yosh", stock: 3 },
+      { label: "6–7 yosh", stock: 2 },
+      { label: "7–8 yosh", stock: 0 }
+    ]
+  },
+  {
+    id: "knitted-cardigan",
+    title: "Yengil kardigan",
+    category: "1-3",
+    catLabel: "1–3 YOSH · TRIKOTAJ",
+    badge: "Cheklangan",
+    subtitle: "100% mayin paxta ipi",
+    price: 165000,
+    color: "#385242",
+    desc: "Tugmali klassik bolalar kardigani. Har qanday ko‘ylak va shim bilan mos tushadi.",
+    sizes: [
+      { label: "1–2 yosh", stock: 2 },
+      { label: "2–3 yosh", stock: 0 }
+    ]
+  },
+  {
+    id: "soft-bodysuit",
+    title: "Muslin bodysuit",
+    category: "baby",
+    catLabel: "0–12 OY · MUSLIN",
+    badge: "Tabiiy",
+    subtitle: "Ikki qavatli organik muslin",
+    price: 99000,
+    color: "#cfc5b4",
+    desc: "Nozik teri uchun maxsus ishlangan o‘ta yengil muslin bodi.",
+    sizes: [
+      { label: "0–3 oy", stock: 6 },
+      { label: "3–6 oy", stock: 1 },
+      { label: "6–9 oy", stock: 0 }
+    ]
+  },
+  {
+    id: "explorer-trousers",
+    title: "Explorer cotton pants",
+    category: "4-8",
+    catLabel: "4–8 YOSH · FAOL HARAKAT",
+    badge: "Mustahkam",
+    subtitle: "98% organik paxta · 2% elastan",
+    price: 175000,
+    color: "#5f7361",
+    desc: "Bog‘cha va sayr uchun chidamli, beli yumshoq rezinkali qulay shim.",
+    sizes: [
+      { label: "4–5 yosh", stock: 4 },
+      { label: "6–8 yosh", stock: 2 }
+    ]
+  }
+];
+
+let activeFilter = "all";
+let currentProduct = PRODUCTS[0];
+let selectedSize = "3–6 oy";
+let bag = [
+  { productId: "ribbed-romper", title: "Ribbed cotton romper", size: "3–6 oy", price: 129000, qty: 1, color: "#d9cbb8" }
+];
+
+function formatPrice(num) {
+  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+}
+
+function getProductSvg(color, title) {
+  return `<svg class="prod-art" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="420" fill="#ece9df"/>
+    <circle cx="200" cy="195" r="120" fill="${color}" opacity="0.22"/>
+    <path d="M125 110 Q200 88 275 110 L305 185 L260 202 L245 162 L245 310 L155 310 L155 162 L140 202 L95 185 Z" fill="${color}"/>
+    <path d="M172 104 Q200 128 228 104" fill="none" stroke="#fbfaf6" stroke-width="5"/>
+    <text x="200" y="375" text-anchor="middle" fill="#4f5e52" font-family="DM Sans, sans-serif" font-size="11" letter-spacing="2">${title.toUpperCase()}</text>
+  </svg>`;
+}
+
+function navigate(pageId) {
+  document.querySelectorAll("main, section[id^='page-']").forEach(el => el.classList.add("hidden"));
+  document.getElementById("page-" + pageId).classList.remove("hidden");
+  document.querySelectorAll(".lingo-nav button").forEach(b => b.classList.remove("active"));
+  const navBtn = document.getElementById("nav-" + pageId);
+  if (navBtn) navBtn.classList.add("active");
+  document.getElementById("mainNav").classList.remove("open");
+  if (pageId === "shop") renderCatalog();
+  if (pageId === "checkout") renderCheckout();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openShopWithFilter(cat) {
+  navigate("shop");
+  const btn = document.querySelector(`#filterTabs button[data-cat="${cat}"]`);
+  setFilter(cat, btn);
+}
+
+function setFilter(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll("#filterTabs button").forEach(b => b.classList.remove("selected"));
+  if (btn) btn.classList.add("selected");
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const grid = document.getElementById("productGrid");
+  const empty = document.getElementById("emptyState");
+
+  const filtered = PRODUCTS.filter(p => {
+    if (activeFilter === "empty-test") return false;
+    const matchCat = activeFilter === "all" || p.category === activeFilter;
+    const matchQ = !query || p.title.toLowerCase().includes(query) || p.subtitle.toLowerCase().includes(query);
+    return matchCat && matchQ;
+  });
+
+  document.getElementById("productCountNum").textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = "";
+    empty.classList.remove("hidden");
+    return;
+  }
+
+  empty.classList.add("hidden");
+  grid.innerHTML = filtered.map(p => `
+    <article>
+      <button class="product-image" onclick="openDetail('${p.id}')">
+        <span class="product-badge">${p.badge}</span>
+        ${getProductSvg(p.color, p.title)}
+        <span class="quick-view">TANLASH VA O‘LCHAM →</span>
+      </button>
+      <div class="product-meta">
+        <div>
+          <div class="product-category">${p.catLabel}</div>
+          <h3>${p.title}</h3>
+          <p>${p.subtitle}</p>
+        </div>
+        <b>${formatPrice(p.price)}</b>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openDetail(productId) {
+  currentProduct = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+  selectedSize = "";
+  document.getElementById("detailVisual").innerHTML = getProductSvg(currentProduct.color, currentProduct.title);
+  document.getElementById("detailCategory").textContent = currentProduct.catLabel;
+  document.getElementById("detailTitle").textContent = currentProduct.title;
+  document.getElementById("detailSubtitle").textContent = currentProduct.subtitle;
+  document.getElementById("detailPrice").textContent = formatPrice(currentProduct.price);
+  document.getElementById("detailDesc").textContent = currentProduct.desc;
+  document.getElementById("detailFeedback").innerHTML = "";
+  document.getElementById("stockStatusHint").textContent = "O‘lchamni tanlang";
+  renderSizes();
+  navigate("detail");
+}
+
+function renderSizes() {
+  const container = document.getElementById("sizeOptions");
+  container.innerHTML = currentProduct.sizes.map(s => {
+    const isOut = s.stock <= 0;
+    const isChosen = selectedSize === s.label;
+    return `<button type="button" class="${isOut ? 'out' : ''} ${isChosen ? 'chosen' : ''}" onclick="selectSize('${s.label}', ${s.stock})">
+      ${s.label}
+      <small>${isOut ? 'Zaxirada yo‘q' : s.stock + ' dona bor'}</small>
+    </button>`;
+  }).join("");
+}
+
+function selectSize(label, stock) {
+  selectedSize = label;
+  const hint = document.getElementById("stockStatusHint");
+  hint.textContent = stock > 0 ? `Zaxirada mavjud (${stock} dona)` : `${label} — mavjud emas`;
+  document.getElementById("detailFeedback").innerHTML = "";
+  renderSizes();
+}
+
+function handleAddToBag() {
+  const fb = document.getElementById("detailFeedback");
+  if (!selectedSize) {
+    fb.innerHTML = `<div class="inline-error"><strong>RAD ETILDI (400):</strong> O‘lcham tanlanmagan.<br><em>Keyingi amal:</em> Yuqoridagi mavjud o‘lchamlardan birini tanlang.</div>`;
+    return;
+  }
+  const sizeObj = currentProduct.sizes.find(s => s.label === selectedSize);
+  if (!sizeObj || sizeObj.stock <= 0) {
+    fb.innerHTML = `<div class="inline-error"><strong>RAD ETILDI (409 OUT_OF_STOCK):</strong> Tanlangan "${selectedSize}" o‘lcham zaxirada mavjud emas.<br><em>Keyingi amal:</em> Zaxirada bor boshqa o‘lchamni tanlang.</div>`;
+    return;
+  }
+
+  const existing = bag.find(item => item.productId === currentProduct.id && item.size === selectedSize);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    bag.push({
+      productId: currentProduct.id,
+      title: currentProduct.title,
+      size: selectedSize,
+      price: currentProduct.price,
+      qty: 1,
+      color: currentProduct.color
+    });
+  }
+  updateBagBadge();
+  fb.innerHTML = `<div class="inline-success"><strong>QABUL QILINDI:</strong> "${currentProduct.title}" (${selectedSize}) savatga qo‘shildi. <button class="text-link" style="text-decoration:underline;margin-left:8px" onclick="navigate('checkout')">Savatga o‘tish →</button></div>`;
+}
+
+function updateBagBadge() {
+  const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("bagCount").textContent = totalQty;
+}
+
+function renderCheckout() {
+  const list = document.getElementById("bagList");
+  if (bag.length === 0) {
+    list.innerHTML = `<div class="inline-error">Savatda mahsulot yo‘q. Buyurtma berish uchun avval katalogdan mahsulot tanlang.</div>`;
+    document.getElementById("summaryQty").textContent = "0";
+    document.getElementById("summarySubtotal").textContent = "0 so‘m";
+    document.getElementById("summaryTotal").textContent = "0 so‘m";
+    return;
+  }
+
+  list.innerHTML = bag.map((item, idx) => `
+    <div class="bag-row">
+      <div class="bag-thumb">${getProductSvg(item.color, item.title)}</div>
+      <div class="bag-item-info">
+        <b>${item.title}</b>
+        <span>O‘lcham: ${item.size} · Zaxirada tasdiqlangan</span>
+        <span>Narxi: ${formatPrice(item.price)}</span>
+        <div class="qty-controls">
+          <button type="button" onclick="changeQty(${idx}, -1)">−</button>
+          <b>${item.qty}</b>
+          <button type="button" onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+      </div>
+      <button type="button" class="remove-item" onclick="removeBagItem(${idx})">O‘chirish</button>
+    </div>
+  `).join("");
+
+  const totalQty = bag.reduce((s, i) => s + i.qty, 0);
+  const totalPrice = bag.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById("summaryQty").textContent = totalQty;
+  document.getElementById("summarySubtotal").textContent = formatPrice(totalPrice);
+  document.getElementById("summaryTotal").textContent = formatPrice(totalPrice);
+}
+
+function changeQty(idx, delta) {
+  bag[idx].qty += delta;
+  if (bag[idx].qty <= 0) bag.splice(idx, 1);
+  updateBagBadge();
+  renderCheckout();
+}
+
+function removeBagItem(idx) {
+  bag.splice(idx, 1);
+  updateBagBadge();
+  renderCheckout();
+}
+
+function handleOrderSubmit(e) {
+  e.preventDefault();
+  const fb = document.getElementById("checkoutFeedback");
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const digits = phone.replace(/\D/g, "");
+  const mode = document.getElementById("orderMode").value;
+
+  if (bag.length === 0) {
+    fb.innerHTML = `<div class="inline-error"><strong>BUYURTMA RAD ETILDI (EMPTY_CART):</strong> Savat bo‘sh.<br><em>Keyingi amal:</em> Katalogga o‘tib mahsulot qo‘shing.</div>`;
+    return;
+  }
+
+  if (!name || digits.length < 9) {
+    fb.innerHTML = `<div class="inline-error"><strong>BUYURTMA RAD ETILDI (400 INVALID_INPUT):</strong> Ism kiritilmagan yoki telefon raqami noto‘g‘ri (kamida 9 ta raqam bo‘lishi shart).<br><em>Keyingi amal:</em> Maydonlarni to‘g‘rilab, qayta yuboring.</div>`;
+    return;
+  }
+
+  if (mode === "telegram_error") {
+    fb.innerHTML = `<div class="inline-error"><strong>BUYURTMA RAD ETILDI (502 TELEGRAM_GATEWAY_ERROR):</strong> Telegram Bot API bilan bog‘lanishda xatolik yuz berdi. Kiritilgan ma’lumotlaringiz saqlab qolindi.<br><em>Keyingi amal:</em> Internet aloqasini tekshiring yoki "Oddiy rejim"ni tanlab qayta urinib ko‘ring.</div>`;
+    return;
+  }
+
+  fb.innerHTML = "";
+  const orderCode = "#LNG-2026-" + Math.floor(100 + Math.random() * 900);
+  document.getElementById("successCustName").textContent = name;
+  document.getElementById("successOrderRef").textContent = "BUYURTMA RAQAMI: " + orderCode;
+  document.getElementById("successMsg").textContent = `${name}, ${bag.length} turdagi mahsulot uchun buyurtmangiz qabul qilindi. Tasdiq xabari ${phone} raqami bo‘yicha operatorga yuborildi.`;
+  navigate("success");
+}
+
+function quickDemoAccept() {
+  if (bag.length === 0) {
+    bag.push({ productId: "ribbed-romper", title: "Ribbed cotton romper", size: "3–6 oy", price: 129000, qty: 1, color: "#d9cbb8" });
+    updateBagBadge();
+  }
+  navigate("checkout");
+  document.getElementById("custName").value = "Zafarjon Zoidov";
+  document.getElementById("custPhone").value = "+998 90 123 45 67";
+  document.getElementById("orderMode").value = "normal";
+  document.getElementById("checkoutForm").dispatchEvent(new Event("submit"));
+}
+
+function quickDemoReject() {
+  navigate("checkout");
+  document.getElementById("custName").value = "";
+  document.getElementById("custPhone").value = "123";
+  document.getElementById("orderMode").value = "normal";
+  document.getElementById("checkoutForm").dispatchEvent(new Event("submit"));
+}
+
+renderCatalog();
+updateBagBadge();
+</script>
+</body>
+</html>
